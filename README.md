@@ -7,7 +7,7 @@ Four exercises in prompt design, from explaining a rendering algorithm to specif
 | Exercise | Technique | Goal |
 | --- | --- | --- |
 | [Ray tracing](#ray-tracing) | Step-by-step explanation | Trace how camera rays and lighting contribute to a pixel's color. |
-| Place value | One-shot prompting | Use a worked example to expand the integer 142,981 by place value. |
+| [Place value](#place-value) | One-shot prompting | Use a worked example to expand the integer 142,981 by place value. |
 | Machiavelli in *A Song of Ice and Fire* | Evidence-based comparison | Connect actions in the novels to ideas from *The Prince*. |
 | FastAPI item endpoint | Specification with acceptance criteria | Validate a request and return the item with a generated UUID. |
 
@@ -34,3 +34,30 @@ The prompt asks for one step at a time, following the ray from the camera throug
 ### Further reading
 
 See [“Photorealistic Rendering and the Ray-Tracing Algorithm” in *Physically Based Rendering*](https://www.pbr-book.org/4ed/Introduction/Photorealistic_Rendering_and_the_Ray-Tracing_Algorithm), especially its sections on ray-object intersections, light distribution, visibility, and indirect light transport.
+
+## Place Value
+
+### Prompt
+
+> Decompose each integer by place value. For each number, provide a digit-by-digit table with the digit, its place, and its value; then write its multiplicative form and expanded sum. Here is a format example: for **3,052**, the table has 3 in the thousands place (3,000), 0 in the hundreds place (0), 5 in the tens place (50), and 2 in the ones place (2). Include the zero digit's place and show its value as zero. The multiplicative form is (3 × 1,000) + (0 × 100) + (5 × 10) + (2 × 1), and the expanded sum is 3,000 + 0 + 50 + 2 = 3,052. Now use that format to decompose **142.981**, where the period is the Brazilian thousands separator and the number is the integer **142,981**.
+
+### Why this prompt works
+
+One-shot prompting fits because the task has a clear, repeatable format and a single worked example can show the model exactly how to apply it. The example also makes the handling of a zero digit explicit, so the answer can preserve every place without mistakenly dropping or shifting digits.
+
+### Reference answer
+
+For **142.981** (the integer **142,981**):
+
+| Digit | Place | Value |
+| --- | --- | ---: |
+| 1 | Hundred thousands | 100,000 |
+| 4 | Ten thousands | 40,000 |
+| 2 | Thousands | 2,000 |
+| 9 | Hundreds | 900 |
+| 8 | Tens | 80 |
+| 1 | Ones | 1 |
+
+**Multiplicative form:** (1 × 100,000) + (4 × 10,000) + (2 × 1,000) + (9 × 100) + (8 × 10) + (1 × 1)
+
+**Expanded sum:** 100,000 + 40,000 + 2,000 + 900 + 80 + 1 = **142,981**
