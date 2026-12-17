@@ -8,7 +8,7 @@ Four exercises in prompt design, from explaining a rendering algorithm to specif
 | --- | --- | --- |
 | [Ray tracing](#ray-tracing) | Step-by-step explanation | Trace how camera rays and lighting contribute to a pixel's color. |
 | [Place value](#place-value) | One-shot prompting | Use a worked example to expand the integer 142,981 by place value. |
-| Machiavelli in *A Song of Ice and Fire* | Evidence-based comparison | Connect actions in the novels to ideas from *The Prince*. |
+| [Machiavelli in *A Song of Ice and Fire*](#machiavelli-in-a-song-of-ice-and-fire) | Evidence-based comparison | Connect actions in the novels to ideas from *The Prince*. |
 | FastAPI item endpoint | Specification with acceptance criteria | Validate a request and return the item with a generated UUID. |
 
 ## Ray Tracing
@@ -61,3 +61,25 @@ For **142.981** (the integer **142,981**):
 **Multiplicative form:** (1 × 100,000) + (4 × 10,000) + (2 × 1,000) + (9 × 100) + (8 × 10) + (1 × 1)
 
 **Expanded sum:** 100,000 + 40,000 + 2,000 + 900 + 80 + 1 = **142,981**
+
+## Machiavelli in *A Song of Ice and Fire*
+
+> **Spoiler notice:** This exercise discusses major plot events from the published *A Song of Ice and Fire* novels, including *A Game of Thrones*, *A Storm of Swords*, and *A Dance with Dragons*.
+
+### Prompt
+
+> Compare Petyr Baelish, Tywin Lannister, and Varys in the published *A Song of Ice and Fire* novels with specific political ideas in chapters XVII and XVIII of Niccolò Machiavelli's *The Prince*. For each character, choose one specific action from the novels, connect it to one clearly named concept from those chapters, and state a limit that prevents the comparison from becoming a simple one-to-one match. Support the action with a precise novel and chapter reference or a brief quotation, and support the concept with a chapter reference to *The Prince*. Distinguish what the text states from your interpretation. Treat every parallel as a literary interpretation; do not claim that George R. R. Martin was inspired by Machiavelli unless you can cite direct evidence such as a statement by Martin or a documented source. If no such evidence is available, say that influence is unproven. Use the table below as a model, and do not use the television adaptation as evidence.
+
+### Why this prompt works
+
+Requiring a **specific action** anchors each comparison in an event readers can locate in the novels. Naming a **political concept** makes the Machiavellian idea precise instead of treating Machiavelli as a general label for cunning. Stating a **limit** requires the analysis to account for differences in motive, context, outcome, or the character's political position. Together, these three elements make each interpretation easier to check against the texts.
+
+### Reference table
+
+| Character | Specific action in the published novels | Political concept from *The Prince* | Limit on the comparison |
+| --- | --- | --- | --- |
+| Petyr Baelish | In *A Game of Thrones* (Eddard XIII), Baelish offers to secure the City Watch for Ned, then turns the Watch against him during Ned's attempt to secure the succession. ([Novel: *A Game of Thrones*](https://www.penguinrandomhouse.com/books/108336/a-game-of-thrones-hbo-tie-in-edition-by-george-r-r-martin/)) | Chapter XVIII's fox: recognizing traps and using guile. His betrayal can be read as strategic deception. ([*The Prince*, chapters XVII–XVIII](https://www.gutenberg.org/cache/epub/1232/pg1232-images.html)) | The fox-and-lion passage concerns a prince's use of force and fraud in maintaining rule. Baelish is a courtier pursuing personal advancement, not a sovereign defending a state; the analogy does not establish that he follows Machiavelli.
+| Tywin Lannister | In *A Storm of Swords* (Tyrion VI), Tywin acknowledges that he supported the Freys' and Boltons' massacre of Robb Stark and his followers at the Red Wedding to end the war. ([Novel: *A Storm of Swords*](https://www.penguinrandomhouse.com/books/108341/a-storm-of-swords-by-george-r-r-martin/)) | Chapter XVII weighs fear, cruelty, political order, and the risk of being hated. The massacre can be examined as coercive rule intended to secure power. ([*The Prince*, chapters XVII–XVIII](https://www.gutenberg.org/cache/epub/1232/pg1232-images.html)) | Machiavelli cautions that a ruler should avoid hatred; the massacre's brutality and violation of guest right may create enduring enmity. Tywin's success in the immediate conflict does not prove lasting political security.
+| Varys | In the *A Dance with Dragons* epilogue, Varys kills Kevan Lannister and explains that Kevan's effective governance would frustrate his plans for Aegon. ([Novel: *A Dance with Dragons*](https://www.penguinrandomhouse.com/books/108334/a-dance-with-dragons-by-george-r-r-martin/)) | Chapter XVIII discusses keeping faith, deception, and the fox's ability to detect snares. Varys's covert manipulation can be read through that framework. ([*The Prince*, chapters XVII–XVIII](https://www.gutenberg.org/cache/epub/1232/pg1232-images.html)) | Varys presents his actions as serving the realm, while his methods involve secret violence and political destabilization. The comparison cannot settle whether his stated public purpose is sincere or whether the outcome will be stability.
+
+These are interpretive parallels, not claims about authorial influence. To establish that Martin drew on *The Prince*, an answer would need direct evidence from Martin or a documented source, not just resemblance between texts.
