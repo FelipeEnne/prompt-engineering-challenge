@@ -9,7 +9,7 @@ Four exercises in prompt design, from explaining a rendering algorithm to specif
 | [Ray tracing](#ray-tracing) | Step-by-step explanation | Trace how camera rays and lighting contribute to a pixel's color. |
 | [Place value](#place-value) | One-shot prompting | Use a worked example to expand the integer 142,981 by place value. |
 | [Machiavelli in *A Song of Ice and Fire*](#machiavelli-in-a-song-of-ice-and-fire) | Evidence-based comparison | Connect actions in the novels to ideas from *The Prince*. |
-| FastAPI item endpoint | Specification with acceptance criteria | Validate a request and return the item with a generated UUID. |
+| [FastAPI item endpoint](#fastapi-item-endpoint) | Specification with acceptance criteria | Validate a request and return the item with a generated UUID. |
 
 ## Ray Tracing
 
@@ -83,3 +83,34 @@ Requiring a **specific action** anchors each comparison in an event readers can 
 | Varys | In the *A Dance with Dragons* epilogue, Varys kills Kevan Lannister and explains that Kevan's effective governance would frustrate his plans for Aegon. ([Novel: *A Dance with Dragons*](https://www.penguinrandomhouse.com/books/108334/a-dance-with-dragons-by-george-r-r-martin/)) | Chapter XVIII discusses keeping faith, deception, and the fox's ability to detect snares. Varys's covert manipulation can be read through that framework. ([*The Prince*, chapters XVII–XVIII](https://www.gutenberg.org/cache/epub/1232/pg1232-images.html)) | Varys presents his actions as serving the realm, while his methods involve secret violence and political destabilization. The comparison cannot settle whether his stated public purpose is sincere or whether the outcome will be stability.
 
 These are interpretive parallels, not claims about authorial influence. To establish that Martin drew on *The Prince*, an answer would need direct evidence from Martin or a documented source, not just resemblance between texts.
+
+## FastAPI Item Endpoint
+
+### Prompt
+
+> Implement a FastAPI application in `main.py` with `POST /items`. Use Pydantic v2 request and response models. The JSON request fields are `nome` (a string of at most 25 characters), `valor` (a float), and `data` (an ISO date on or before the server's current date). Evaluate the current date for each request so the date rule stays current. For every valid request, return the three validated fields and an `id` containing a newly generated UUID from `uuid4()`. Return HTTP 422 for a name longer than 25 characters, a date after today, or a value that cannot be parsed as a float. Keep request and response models separate. Include setup and startup commands and a `curl` example.
+
+### Why this prompt works
+
+Acceptance criteria turn broad requirements into observable behavior: the route and field names are fixed, boundary and invalid inputs have explicit outcomes, and successful responses must preserve the validated data while producing a UUID. Those criteria can be checked with concrete HTTP requests, including a pair of identical requests to confirm each success gets a distinct identifier.
+
+### Setup and run
+
+From the repository root, create and activate a virtual environment, install the dependencies, and start the server:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+In another terminal, send a valid request (replace the example date with today or an earlier date):
+
+```sh
+curl -i -X POST http://127.0.0.1:8000/items \
+  -H 'Content-Type: application/json' \
+  -d '{"nome":"Notebook","valor":1299.9,"data":"2025-01-15"}'
+```
+
+A successful response has status `200` and JSON fields `nome`, `valor`, `data`, and `id`; `id` is a UUID generated for that request.
